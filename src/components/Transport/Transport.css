@@ -1,0 +1,72 @@
+.transport {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 0.92fr;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 8px;
+  border: 3px solid #1a1423;
+  border-radius: 12px;
+  background: #1a1423;
+}
+
+.key {
+  display: flex;
+  min-height: 48px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 2px 5px;
+  border: 3px solid #1a1423;
+  border-radius: 8px;
+  color: #1a1423;
+  background: #f2e9d5;
+  box-shadow: 3px 3px 0 #f2e9d5;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.key__glyph {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+}
+
+.key__glyph svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.key__name {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.key--rewind { background: #6c8cff; }
+.key--play { background: #ffd23f; }
+.key--forward { background: #3ddcff; }
+.key--pause { background: #ff7a59; }
+.key--eject { background: #f25ca2; }
+
+.key:hover { transform: translate(-1px, -1px); }
+
+.key.is-latched,
+.key:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #f2e9d5;
+}
+
+.key:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .transport { gap: 6px; padding: 6px; }
+  .key { min-height: 44px; }
+  .key__name { letter-spacing: 0.06em; }
+}

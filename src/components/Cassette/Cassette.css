@@ -1,0 +1,215 @@
+.cassette {
+  width: 100%;
+  aspect-ratio: 1.58 / 1;
+}
+
+.shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 3px solid #1a1423;
+  border-radius: 8px;
+  background: var(--shell);
+  box-shadow: 4px 4px 0 #1a1423;
+}
+
+.window {
+  position: absolute;
+  left: 4.5%;
+  right: 4.5%;
+  top: 36%;
+  bottom: 13%;
+  border: 2px solid #1a1423;
+  border-radius: 3px;
+  background: #1a1423;
+}
+
+.reel {
+  position: absolute;
+  top: 41%;
+  z-index: 2;
+  width: 27%;
+  aspect-ratio: 1;
+  border: 3px solid #1a1423;
+  border-radius: 50%;
+  background: #f2e9d5;
+}
+
+.reel--left { left: 8%; }
+.reel--right { right: 8%; }
+
+.reel__tape {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: #6b3a22;
+  box-shadow: inset 0 0 0 10px #f2e9d5;
+}
+
+.reel__hub {
+  position: absolute;
+  inset: 34%;
+  border: 2px solid #1a1423;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.cassette--deck .reel {
+  animation: reel-spin 2.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.cassette--deck .reel.is-play,
+.cassette--deck .reel.is-fast,
+.cassette--deck .reel.is-rew {
+  animation-play-state: running;
+}
+
+@keyframes reel-spin { to { transform: rotate(360deg); } }
+
+.tape-path {
+  position: absolute;
+  z-index: 1;
+  top: 66%;
+  left: 18%;
+  right: 18%;
+  height: 7%;
+  background: #6b3a22;
+}
+
+.pad {
+  position: absolute;
+  z-index: 3;
+  bottom: 16%;
+  left: 50%;
+  width: 13%;
+  height: 9%;
+  transform: translateX(-50%);
+  border: 2px solid #1a1423;
+  background: #c4a574;
+}
+
+.label {
+  position: absolute;
+  z-index: 3;
+  top: 6%;
+  left: 5.5%;
+  right: 5.5%;
+  height: 44%;
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  overflow: hidden;
+  border: 2px solid #1a1423;
+  border-radius: 3px;
+  color: var(--ink);
+  background: var(--label);
+  container-type: inline-size;
+}
+
+.label__art { min-width: 0; min-height: 0; }
+
+.label__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  padding: 5px 7px 4px 6px;
+}
+
+.label__cat,
+.label__artist,
+.label__meta {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.label__cat { font-size: clamp(7px, 4.2cqi, 11px); opacity: 0.75; }
+
+.label__title {
+  overflow: hidden;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: clamp(12px, 8.4cqi, 22px);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label__artist {
+  overflow: hidden;
+  font-size: clamp(7px, 4.4cqi, 12px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.label__meta {
+  display: flex;
+  gap: 0.7em;
+  margin-top: 2px;
+  font-size: clamp(6px, 3.6cqi, 10px);
+}
+
+.label__meta em { font-style: normal; }
+
+.label--midnight { background: #1a0b2e; }
+.label--afterglow { background: #ffe0b0; color: #4a220c; }
+.label--bluehour { background: #12355c; }
+.label--static { background: #2c3038; }
+.label--neon {
+  background: linear-gradient(115deg, #ff4f9a 0 48%, #6a3cff 48% 100%);
+  color: #fff7fc;
+}
+.label--frequencies { background: #143028; }
+
+.tab {
+  position: absolute;
+  top: 0;
+  z-index: 5;
+  width: 9%;
+  height: 7px;
+  background: #1a1423;
+}
+
+.tab--gone { left: 8%; }
+.tab--kept { right: 8%; height: 5px; background: #f2e9d5; border: 2px solid #1a1423; }
+
+.holes {
+  position: absolute;
+  z-index: 5;
+  right: 16%;
+  bottom: 4%;
+  left: 16%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.holes i {
+  display: block;
+  width: 9%;
+  height: 7px;
+  background: #1a1423;
+}
+
+.screw {
+  position: absolute;
+  z-index: 6;
+  width: 4.2%;
+  aspect-ratio: 1;
+  border: 2px solid #1a1423;
+  border-radius: 50%;
+  background: #f2e9d5;
+}
+
+.screw--tl { top: 4%; left: 3%; }
+.screw--tr { top: 4%; right: 3%; }
+.screw--bl { bottom: 5%; left: 3%; }
+.screw--br { right: 3%; bottom: 5%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reel { animation: none !important; }
+}
