@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { playCassetteEject, playCassetteInsert } from '../audio/buttonClick.ts'
 import { getPlayback } from '../audio/playbackManager.ts'
 import type { Album, DeckPhase, Station, TransportMode } from '../types.ts'
 
@@ -83,6 +84,7 @@ export function useDeck(catalog: Album[]) {
     if (!mounted.current) return
     setLoadedId(null)
     setStationId(null)
+    playCassetteEject()
     await delay(460, timers)
   }
 
@@ -107,6 +109,7 @@ export function useDeck(catalog: Album[]) {
     const next = catalog.find((item) => item.id === id)
     setLoadedId(id)
     setStationId(next?.stations[0]?.id ?? null)
+    playCassetteInsert()
     setPhase('inserting')
     await delay(740, timers)
     if (!mounted.current) return

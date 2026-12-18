@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { installButtonClicks } from './audio/buttonClick.ts'
 import { getPlayback } from './audio/playbackManager.ts'
 import { CassetteCollection } from './components/CassetteCollection/CassetteCollection.tsx'
 import { LibraryEnvironment } from './components/LibraryEnvironment/LibraryEnvironment.tsx'
@@ -17,6 +18,8 @@ export default function App() {
   const listening = listeningId !== null && listeningId === deck.loadedId && deck.phase !== 'empty'
   const audible = listening && deck.transport === 'playing'
   const player = getPlayback()
+
+  useEffect(() => installButtonClicks(), [])
 
   useEffect(() => {
     player.setVolume(volume)

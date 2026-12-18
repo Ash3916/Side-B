@@ -22,6 +22,7 @@ export function CassetteCard({ album, inDeck, onSelect }: CassetteCardProps) {
           '--shell': album.colors.shell,
         } as CSSProperties
       }
+      data-sound="cassette"
       onClick={() => onSelect(album.id)}
       aria-pressed={inDeck}
       aria-label={

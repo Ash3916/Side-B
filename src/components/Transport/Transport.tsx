@@ -59,6 +59,7 @@ export function Transport({
             ]
               .filter(Boolean)
               .join(' ')}
+            data-sound={key.id === 'eject' ? 'cassette' : undefined}
             aria-label={key.label === 'FF' ? 'Fast forward' : key.label === 'REW' ? 'Rewind' : key.label.charAt(0) + key.label.slice(1).toLowerCase()}
             aria-pressed={key.id === 'play' || key.id === 'pause' ? latched : undefined}
             onClick={handlers[key.id]}
